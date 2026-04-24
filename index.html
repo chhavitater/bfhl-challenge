@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BFHL Challenge</title>
+<style>
+body{font-family:Arial;background:#f4f6f8;padding:40px;max-width:800px;margin:auto}
+textarea{width:100%;height:140px;padding:10px}
+button{padding:12px 20px;background:#007bff;color:white;border:none;margin-top:10px;cursor:pointer}
+pre{background:#111;color:#0f0;padding:15px;margin-top:20px;overflow:auto}
+</style>
+</head>
+<body>
+
+<h1>BFHL Frontend</h1>
+
+<textarea id="input">
+{
+  "data":["A->B","A->C","B->D"]
+}
+</textarea>
+
+<br>
+<button onclick="sendData()">Submit</button>
+
+<pre id="output">Response here...</pre>
+
+<script>
+async function sendData(){
+const body=document.getElementById("input").value;
+
+const res=await fetch("https://bfhl-challenge-1.onrender.com/bfhl",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:body
+});
+
+const data=await res.json();
+
+document.getElementById("output").textContent=
+JSON.stringify(data,null,2);
+}
+</script>
+
+</body>
+</html>
